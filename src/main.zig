@@ -9,9 +9,9 @@ pub fn main(init: std.process.Init) !void {
     // Suppress unused local constant error. Feel free to remove the line below.
     try stdout.interface.print("", .{});
 
-    try stdout.interface.print("$ ", .{});
-
-    const command = try stdin.interface.takeDelimiter('\n');
-
-    try stdout.interface.print("{?s}: command not found", .{command});
+    while (true) {
+        try stdout.interface.print("$ ", .{});
+        const command = try stdin.interface.takeDelimiter('\n');
+        try stdout.interface.print("{?s}: command not found\n", .{command});
+    }
 }
